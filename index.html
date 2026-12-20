@@ -1052,7 +1052,7 @@ function resize(){const w=innerWidth,h=innerHeight;ren.setPixelRatio(Math.min(de
 addEventListener('resize',resize);resize();
 const im=new Image();im.onload=()=>buildAtlas(im);im.src='atlas.png';
 // lobby backdrop: a slowly turning view over a sample world
-SEED=4242;DESERT=true;FLAT=false;MODS_ON={};spawn();pl.p.y+=9;pl.pitch=-.2;stream(400);document.body.classList.add('inlobby');renderList();renderSkins();
+SEED=4242;DESERT=true;FLAT=false;MODS_ON={};spawn();pl.p.y+=9;pl.pitch=-.2;stream(400);cur=null;playing=false;lobby.hidden=false;showScr('main');document.body.classList.add('inlobby');renderList();renderSkins();
 let last=performance.now();
 function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;
  const live=cur&&!dead&&pauseEl.hidden&&!invOpen&&!chatOpen;
