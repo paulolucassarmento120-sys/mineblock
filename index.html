@@ -179,7 +179,7 @@ body[data-mode="survival"] #fly{display:none}
 .tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 @media (max-height:480px){#invgrid{max-height:min(30vh,120px)}.tab canvas{width:18px;height:18px}.it{max-width:44px}}
-#lobby[data-scr=main]{overflow:hidden;background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.02) 40%,rgba(0,0,0,.5))}
+#lobby[data-scr=main]{overflow:hidden;background:linear-gradient(rgba(0,0,0,.34),rgba(0,0,0,.02) 40%,rgba(0,0,0,.5))}#lobby[data-scr=main] .lb{display:block;position:absolute;inset:0;width:100%;padding:0;pointer-events:none}#lobby[data-scr=main] #account{display:block;position:absolute;z-index:8;top:12px;left:12px;width:min(310px,calc(100% - 24px));box-sizing:border-box;pointer-events:auto;background:rgba(8,16,24,.86);backdrop-filter:blur(5px)}#lobby[data-scr=main] #ranking{display:none}#lobby[data-scr=main] #account h2{font-size:12px;margin:0 0 6px}#lobby[data-scr=main] #account .account-grid{grid-template-columns:1fr 1fr}#lobby[data-scr=main] #account .account-grid input{min-width:0;padding:8px;font-size:13px}#lobby[data-scr=main] #account .account-grid input:first-child{grid-column:1 / -1}#lobby[data-scr=main] #account .account-actions{grid-column:1 / -1;margin-top:0}#lobby[data-scr=main] #account .primary,#lobby[data-scr=main] #account .btn{margin-top:0;padding:8px;font-size:12px}#lobby[data-scr=main] #account .account-msg{margin:4px 0 0;font-size:11px}
 #lobby:not([data-scr=main]){background:rgba(8,16,24,.86)}
 #lobby[data-scr=main] .lb{display:none}#lobby:not([data-scr=main]) #title{display:none}
 .lb{margin:0 auto}
@@ -714,7 +714,7 @@ const mbSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let mbUser=null, mbProfile=null;
 const authForm=document.getElementById('auth-form'), accountUser=document.getElementById('account-user'), accountName=document.getElementById('account-name'), authMsg=document.getElementById('auth-msg'), rankList=document.getElementById('rank-list');
 function authMessage(text,error=false){authMsg.textContent=text;authMsg.classList.toggle('error',error)}
-function authError(error){authMessage(error?.message||'Não foi possível concluir a operação.',true)}
+function authError(error){const msg=error?.message||'';if(/rate limit|email rate|too many/i.test(msg)){authMessage('Limite temporário de cadastro atingido. Use Entrar se sua conta já foi criada ou aguarde alguns minutos.',true);return}authMessage(msg||'Não foi possível concluir a operação.',true)}
 async function loadMineblockProfile(){
   if(!mbUser){mbProfile=null;return}
   const {data,error}=await mbSupabase.from('mineblock_profiles').select('id,username').eq('id',mbUser.id).limit(1);
