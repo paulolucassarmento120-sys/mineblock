@@ -775,7 +775,7 @@ function renderList(){if(!mbUser){wlist.innerHTML='<p class="empty">Entre para a
 function seedOf(str){str=str.trim();if(!str)return 1+((Math.random()*1e6)|0);const n=Number(str);if(Number.isFinite(n))return Math.abs(Math.floor(n))%1000000+1;let h=7;for(const ch of str)h=(h*31+ch.charCodeAt(0))>>>0;return h%1000000+1}
 function clearWorld(){clearMobs();for(const m of chunks.values()){scene.remove(m);m.geometry.dispose()}chunks.clear();data.clear()}
 function startWorld(rec){
- requestLock();
+ rotateScreen();requestLock();
  cur=rec;mode=rec.mode;SEED=rec.seed;FLAT=!!rec.flat;DESERT=!!rec.desert&&!FLAT;MODS_ON=rec.mods||{};CHAT=rec.chat!==false;document.getElementById('chatBtn').hidden=!CHAT;document.getElementById('chatlog').textContent='';edits=rec.edits||(rec.edits={});clearWorld();
  inv=BL.map((_,i)=>(rec.inv&&rec.inv[i])||0);tools=rec.tools?Object.assign({},rec.tools):{};hot=(Array.isArray(rec.hot)&&rec.hot.length===8)?rec.hot.slice():(mode==='creative'?[1,2,3,4,5,6,7,8]:[0,0,0,0,0,0,0,0]);hp=rec.hp||20;hunger=rec.hunger===undefined?20:rec.hunger;fuelUnits=rec.fuel||0;air=10;dead=false;drownT=0;regenT=0;holding=false;
  pl.v.set(0,0,0);if(rec.pos){pl.p.set(rec.pos[0],rec.pos[1],rec.pos[2]);pl.yaw=rec.yaw||0;pl.pitch=rec.pitch||0}else{spawn();pl.yaw=0;pl.pitch=0}
